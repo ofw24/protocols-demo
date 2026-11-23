@@ -1,0 +1,178 @@
+{
+  "parameters": {
+    "parameter_manager.active.qubit": {
+      "unit": "",
+      "value": "q1"
+    },
+    "parameter_manager.corrections.res_spec.averaging_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.res_spec.max_averaging_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.res_spec.max_fit_param_error": {
+      "unit": "",
+      "value": 1.0
+    },
+    "parameter_manager.corrections.res_spec.max_sampling_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.res_spec.max_window_shifts": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.res_spec.sampling_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.res_spec.snr": {
+      "unit": "",
+      "value": 1.0
+    },
+    "parameter_manager.corrections.sat_spec.averaging_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.sat_spec.max_averaging_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.sat_spec.max_fit_param_error": {
+      "unit": "",
+      "value": 1.0
+    },
+    "parameter_manager.corrections.sat_spec.max_power_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.sat_spec.max_sampling_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.sat_spec.max_window_shifts": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.sat_spec.power_increase_factor": {
+      "unit": "",
+      "value": 1.5
+    },
+    "parameter_manager.corrections.sat_spec.power_reduction_factor": {
+      "unit": "",
+      "value": 0.5
+    },
+    "parameter_manager.corrections.sat_spec.sampling_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.sat_spec.single_peak_max_reductions": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.sat_spec.single_peak_snr": {
+      "unit": "",
+      "value": 5.0
+    },
+    "parameter_manager.corrections.sat_spec.snr": {
+      "unit": "",
+      "value": 0.5
+    },
+    "parameter_manager.corrections.time_rabi.averaging_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.time_rabi.max_averaging_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.time_rabi.max_fit_param_error": {
+      "unit": "",
+      "value": 0.25
+    },
+    "parameter_manager.corrections.time_rabi.max_sampling_increases": {
+      "unit": "",
+      "value": 2
+    },
+    "parameter_manager.corrections.time_rabi.sampling_factor": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.corrections.time_rabi.snr": {
+      "unit": "",
+      "value": 2.0
+    },
+    "parameter_manager.q1.pulses.const.gain": {
+      "unit": "",
+      "value": 0.2
+    },
+    "parameter_manager.q1.pulses.pi.amp": {
+      "unit": "",
+      "value": 0.5
+    },
+    "parameter_manager.q1.pulses.pi.len": {
+      "unit": "ns",
+      "value": 0.4
+    },
+    "parameter_manager.q1.res_spec_end": {
+      "unit": "Hz",
+      "value": 7020000000.0
+    },
+    "parameter_manager.q1.res_spec_start": {
+      "unit": "Hz",
+      "value": 6980000000.0
+    },
+    "parameter_manager.q1.res_spec_steps": {
+      "unit": "",
+      "value": 301
+    },
+    "parameter_manager.q1.sat_spec_end": {
+      "unit": "Hz",
+      "value": 5050000000.0
+    },
+    "parameter_manager.q1.sat_spec_start": {
+      "unit": "Hz",
+      "value": 4950000000.0
+    },
+    "parameter_manager.q1.sat_spec_steps": {
+      "unit": "",
+      "value": 301
+    },
+    "parameter_manager.q1.scripts.time_rabi_end": {
+      "unit": "ns",
+      "value": 5.0
+    },
+    "parameter_manager.q1.scripts.time_rabi_start": {
+      "unit": "ns",
+      "value": 0.0
+    },
+    "parameter_manager.q1.scripts.time_rabi_steps": {
+      "unit": "",
+      "value": 201
+    },
+    "parameter_manager.qubit.f": {
+      "unit": "Hz",
+      "value": 5000000000.0
+    },
+    "parameter_manager.readout.f": {
+      "unit": "Hz",
+      "value": 7000000000.0
+    },
+    "parameter_manager.readout.gain": {
+      "unit": "",
+      "value": 0.2
+    },
+    "parameter_manager.readout.length": {
+      "unit": "ns",
+      "value": 1000.0
+    },
+    "parameter_manager.reps": {
+      "unit": "",
+      "value": 100
+    }
+  },
+  "types": {},
+  "version": 2
+}

@@ -1,0 +1,6 @@
+instruments:
+  parameter_manager:
+    type: instrumentserver.params.ParameterManager
+    initialize: true
+    gui:
+      type: instrumentserver.gui.parameter_manager.ParameterManagerGui
