@@ -191,7 +191,7 @@ class TimeRabi(ProtocolOperation):
     """
     Time Rabi operation using dummy instrument as a demo
     """
-    _SIM_AMP = 1
+    _SIM_AMP = 0.5
     _SIM_FREQ_PROPORTION = 1
     _SIM_NOISE_AMP = 10
 
