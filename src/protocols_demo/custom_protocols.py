@@ -193,7 +193,7 @@ class TimeRabi(ProtocolOperation):
     """
     _SIM_AMP = 0.5
     _SIM_FREQ_PROPORTION = 1
-    _SIM_NOISE_AMP = 10
+    _SIM_NOISE_AMP = 1
 
     def __init__(self, params, name: str | None = None):
         super().__init__(name=name)
