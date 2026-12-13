@@ -2,8 +2,6 @@
 Example time Rabi protocol using a dummy instrument
 '''
 
-import logging
-from pathlib import Path
 from dataclasses import dataclass, field
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,15 +12,12 @@ from labcore.protocols.base import (
 )
 from labcore.data.datadict_storage import load_as_xr
 from labcore.measurement import sweep_parameter, record_as
-from labcore.measurement.storage import run_and_save_sweep
 from labcore.analysis.fitfuncs.generic import Cosine
 from labcore.analysis import DatasetAnalysis
 
 from cqedtoolbox.protocols.parameters import Repetition, QubitGain
 from .custom_demo_parameters import StartTime, EndTime, TimeSteps, PiLength
 from cqedtoolbox.readout.qubit_readout import rotate_complex_qubit_data
-
-logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # CorrectionParameter subclasses
@@ -183,12 +178,14 @@ class IncreaseStepsCorrection(Correction):
 class SyntheticTimeRabiData:
     frequency: float
     noise_amp: float
+    repetitions: int
 
     def generate(self, time):
         signal = np.cos(2 * np.pi * self.frequency * time)
-        noise = self.noise_amp * (np.random.randn() + 1j * np.random.randn())
+        noise_amp = self.noise_amp / np.sqrt(self.repetitions)
+        noise = noise_amp * (np.random.randn() + 1j * np.random.randn())
         return signal + noise
-    
+
 
 class TimeRabi(ProtocolOperation):
     """
@@ -196,10 +193,10 @@ class TimeRabi(ProtocolOperation):
     """
     _SIM_AMP = 1
     _SIM_FREQ_PROPORTION = 1
-    _SIM_NOISE_AMP = 0.1
+    _SIM_NOISE_AMP = 10
 
-    def __init__(self, params):
-        super().__init__()
+    def __init__(self, params, name: str | None = None):
+        super().__init__(name=name)
         self.params = params
 
         # register the independent variables of the measurement
@@ -208,7 +205,7 @@ class TimeRabi(ProtocolOperation):
             start_time = StartTime(params),
             end_time = EndTime(params),
             time_steps = TimeSteps(params),
-            qubit_gain = QubitGain(params)
+            qubit_gain = QubitGain(params),
         )
 
         # register outputs, aka what the learned quantity of the measurement is
@@ -263,25 +260,16 @@ class TimeRabi(ProtocolOperation):
     # ---------------------------------------------------------------------------
     # how we collect, load, and analyze data
     # ---------------------------------------------------------------------------
-    def _measure_qick(self) -> Path:
-        return super()._measure_qick()
-
-    def _measure_opx(self) -> Path:
-        return super()._measure_opx()
-
-    def _measure_dummy(self):
-        logger.info("Starting dummy time rabi measurement")
+    def _build_sweep_dummy(self):
+        """Build a synthetic time sweep using the current drive gain."""
         times = np.linspace(self.start_time(), self.end_time(), int(self.time_steps()))
         generator = SyntheticTimeRabiData(
-            frequency = self._SIM_FREQ_PROPORTION,
-            noise_amp = self._SIM_NOISE_AMP
+            frequency = self._SIM_FREQ_PROPORTION * self.qubit_gain(),
+            noise_amp=self._SIM_NOISE_AMP,
+            repetitions=int(self.repetitions())
         )
 
-        sweep = sweep_parameter("time", times, record_as(generator.generate, "signal"))
-        loc, _ = run_and_save_sweep(sweep, "data", self.name)
-
-        logger.info("Dummy measurement complete")
-        return loc
+        return sweep_parameter("time", times, record_as(generator.generate, "signal"))
 
     def _load_data_qick(self):
         super()._load_data_qick()

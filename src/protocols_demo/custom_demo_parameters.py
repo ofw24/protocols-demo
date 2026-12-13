@@ -20,10 +20,10 @@ class StartTime(ProtocolParameterBase):
 
     def _dummy_getter(self):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_start")()
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.start_t")()
     def _dummy_setter(self, value):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_start")(value)
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.start_t")(value)
 
     def _qick_getter(self):
         return super()._qick_getter()
@@ -42,10 +42,10 @@ class EndTime(ProtocolParameterBase):
 
     def _dummy_getter(self):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_end")()
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.end_t")()
     def _dummy_setter(self, value):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_end")(value)
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.end_t")(value)
 
     def _qick_getter(self):
         return super()._qick_getter()
@@ -64,10 +64,10 @@ class TimeSteps(ProtocolParameterBase):
 
     def _dummy_getter(self):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_steps")()
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.steps")()
     def _dummy_setter(self, value):
         active_qubit = nestedAttributeFromString(self.params, "active.qubit")()
-        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi_steps")(value)
+        return nestedAttributeFromString(self.params, f"{active_qubit}.scripts.time_rabi.steps")(value)
 
     def _qick_getter(self):
         return super()._qick_getter()

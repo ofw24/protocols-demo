@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 __marimo__/
 *.log
+data/
+analysis/
+*.html
+protocol_reports/
+*.DS_Store

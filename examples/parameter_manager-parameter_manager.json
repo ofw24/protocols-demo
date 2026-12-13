@@ -86,7 +86,7 @@
     },
     "parameter_manager.corrections.time_rabi.max_averaging_increases": {
       "unit": "",
-      "value": 2
+      "value": 4
     },
     "parameter_manager.corrections.time_rabi.max_fit_param_error": {
       "unit": "",
@@ -102,11 +102,15 @@
     },
     "parameter_manager.corrections.time_rabi.snr": {
       "unit": "",
-      "value": 2.0
+      "value": 1
+    },
+    "parameter_manager.q1.freq": {
+      "unit": "Hz",
+      "value": 5000063980.334092
     },
     "parameter_manager.q1.pulses.const.gain": {
       "unit": "",
-      "value": 0.2
+      "value": 0.1
     },
     "parameter_manager.q1.pulses.pi.amp": {
       "unit": "",
@@ -114,51 +118,47 @@
     },
     "parameter_manager.q1.pulses.pi.len": {
       "unit": "ns",
-      "value": 0.4
+      "value": 0.4994827680589411
     },
-    "parameter_manager.q1.res_spec_end": {
+    "parameter_manager.q1.scripts.res_spec.end_f": {
       "unit": "Hz",
-      "value": 7020000000.0
+      "value": 7020009723.344258
     },
-    "parameter_manager.q1.res_spec_start": {
+    "parameter_manager.q1.scripts.res_spec.start_f": {
       "unit": "Hz",
-      "value": 6980000000.0
+      "value": 6980009723.344258
     },
-    "parameter_manager.q1.res_spec_steps": {
+    "parameter_manager.q1.scripts.res_spec.steps": {
       "unit": "",
       "value": 301
     },
-    "parameter_manager.q1.sat_spec_end": {
+    "parameter_manager.q1.scripts.sat_spec.end_f": {
       "unit": "Hz",
       "value": 5050000000.0
     },
-    "parameter_manager.q1.sat_spec_start": {
+    "parameter_manager.q1.scripts.sat_spec.start_f": {
       "unit": "Hz",
       "value": 4950000000.0
     },
-    "parameter_manager.q1.sat_spec_steps": {
+    "parameter_manager.q1.scripts.sat_spec.steps": {
       "unit": "",
       "value": 301
     },
-    "parameter_manager.q1.scripts.time_rabi_end": {
+    "parameter_manager.q1.scripts.time_rabi.end_t": {
       "unit": "ns",
       "value": 5.0
     },
-    "parameter_manager.q1.scripts.time_rabi_start": {
+    "parameter_manager.q1.scripts.time_rabi.start_t": {
       "unit": "ns",
       "value": 0.0
     },
-    "parameter_manager.q1.scripts.time_rabi_steps": {
+    "parameter_manager.q1.scripts.time_rabi.steps": {
       "unit": "",
-      "value": 201
-    },
-    "parameter_manager.qubit.f": {
-      "unit": "Hz",
-      "value": 5000000000.0
+      "value": 100
     },
     "parameter_manager.readout.f": {
       "unit": "Hz",
-      "value": 7000000000.0
+      "value": 7000009723.344258
     },
     "parameter_manager.readout.gain": {
       "unit": "",
