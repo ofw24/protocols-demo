@@ -106,7 +106,7 @@
     },
     "parameter_manager.q1.freq": {
       "unit": "Hz",
-      "value": 5000097892.582639
+      "value": 4999999540.319573
     },
     "parameter_manager.q1.pulses.const.gain": {
       "unit": "",
@@ -118,15 +118,15 @@
     },
     "parameter_manager.q1.pulses.pi.len": {
       "unit": "ns",
-      "value": 1.002366274460252
+      "value": 1.0034654551921853
     },
     "parameter_manager.q1.scripts.res_spec.end_f": {
       "unit": "Hz",
-      "value": 7020005766.406365
+      "value": 7020003540.040947
     },
     "parameter_manager.q1.scripts.res_spec.start_f": {
       "unit": "Hz",
-      "value": 6980005766.406365
+      "value": 6980003540.040947
     },
     "parameter_manager.q1.scripts.res_spec.steps": {
       "unit": "",
@@ -158,7 +158,7 @@
     },
     "parameter_manager.readout.f": {
       "unit": "Hz",
-      "value": 7000005766.406365
+      "value": 7000003540.040947
     },
     "parameter_manager.readout.gain": {
       "unit": "",
