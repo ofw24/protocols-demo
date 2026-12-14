@@ -260,6 +260,13 @@ class TimeRabi(ProtocolOperation):
     # ---------------------------------------------------------------------------
     # how we collect, load, and analyze data
     # ---------------------------------------------------------------------------
+
+    def _build_sweep_opx(self):
+        return super()._build_sweep_opx()
+
+    def _build_sweep_qick(self):
+        return super()._build_sweep_qick()
+
     def _build_sweep_dummy(self):
         """Build a synthetic time sweep using the current drive gain."""
         times = np.linspace(self.start_time(), self.end_time(), int(self.time_steps()))
@@ -271,6 +278,7 @@ class TimeRabi(ProtocolOperation):
 
         return sweep_parameter("time", times, record_as(generator.generate, "signal"))
 
+    # load data
     def _load_data_qick(self):
         super()._load_data_qick()
 
@@ -283,6 +291,7 @@ class TimeRabi(ProtocolOperation):
         self.independents["time"] = rotated["time"].values
         self.dependents["signal"] = rotated["signal"].values
 
+    # analyze data
     def _fit_cosine(self, time, signal, fig_title="") -> tuple:
         fit = Cosine(time, signal)
         overrides = {}
@@ -296,7 +305,7 @@ class TimeRabi(ProtocolOperation):
 
         fig, ax = plt.subplots()
         ax.set_title(fig_title)
-        ax.set_xlabel("Time (ns)")
+        ax.set_xlabel(r"Time ($\mu$s)")
         ax.set_ylabel("Rotated Signal (A.U)")
         ax.plot(time, signal, label="Data")
         ax.plot(time, fit_curve, label="Fit")
@@ -304,7 +313,13 @@ class TimeRabi(ProtocolOperation):
 
         return fit_result, residuals, snr, fig
 
-    def _analyze_default(self):
+    def _analyze_opx(self):
+        return super()._analyze_opx()
+
+    def _analyze_qick(self):
+        return super()._analyze_qick()
+
+    def _analyze_dummy(self):
         with DatasetAnalysis(self.data_loc, self.name) as ds:
             self.fit_result, self.residuals, self.snr, fig = self._fit_cosine(
                 self.independents["time"],
